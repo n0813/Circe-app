@@ -1,0 +1,17 @@
+[package]
+name = "circe"
+version = "0.1.0"
+edition = "2024"
+description = "Circe: instalador de programas esenciales para Windows (UI hecha con GPUI)"
+
+[dependencies]
+gpui = "0.3.0"
+gpui_platform = "0.3.0"
+
+# Compila las dependencias (GPUI incluido) con optimizaciones para que la UI
+# vaya fluida incluso ejecutando con `cargo run` en modo debug.
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+opt-level = 3
